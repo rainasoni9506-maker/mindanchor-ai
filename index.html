@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindAnchor AI — Find Your Calm. Find Your Anchor.</title>
+  <meta name="description" content="An enchanted forest mental wellness sanctuary featuring guided breathing, mood tracking, nature soundscapes, and an empathetic AI companion." />
+  <meta property="og:title" content="MindAnchor AI — Find Your Calm. Find Your Anchor." />
+  <meta property="og:description" content="An enchanted forest mental wellness sanctuary featuring guided breathing, mood tracking, nature soundscapes, and an empathetic AI companion." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Ambient Forest Background Canvas for Fireflies and Leaves -->
+  <canvas id="forest-particles" aria-hidden="true"></canvas>
+
+  <!-- Ambient Golden Light Rays Overlay -->
+  <div class="sunlight-rays" aria-hidden="true"></div>
+
+  <!-- Drifting Enchanted Forest Fog & Clouds -->
+  <div class="forest-mist-drift mist-1" aria-hidden="true"></div>
+  <div class="forest-mist-drift mist-2" aria-hidden="true"></div>
+
+  <!-- Swaying Forest Canopy Branches in Corners -->
+  <div class="swaying-branch branch-top-left" aria-hidden="true">
+    <svg viewBox="0 0 280 190" width="280" height="190">
+      <path d="M0 0 Q110 40 240 32 Q265 48 275 60" stroke="#143625" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M80 20 Q130 75 150 120" stroke="#143625" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M150 28 Q195 85 225 105" stroke="#143625" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <!-- Foliage clusters -->
+      <ellipse cx="65" cy="22" rx="28" ry="19" fill="#1b4332" />
+      <ellipse cx="130" cy="70" rx="34" ry="24" fill="#2d6a4f" opacity="0.9" />
+      <ellipse cx="152" cy="122" rx="25" ry="18" fill="#40916c" opacity="0.95" />
+      <ellipse cx="225" cy="108" rx="30" ry="21" fill="#2d6a4f" />
+      <ellipse cx="255" cy="48" rx="34" ry="23" fill="#52b788" opacity="0.9" />
+    </svg>
+  </div>
+  <div class="swaying-branch branch-top-right" aria-hidden="true">
+    <svg viewBox="0 0 280 190" width="280" height="190">
+      <path d="M280 0 Q170 40 40 32 Q15 48 5 60" stroke="#143625" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M200 20 Q150 75 130 120" stroke="#143625" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <!-- Foliage clusters -->
+      <ellipse cx="215" cy="22" rx="28" ry="19" fill="#1b4332" />
+      <ellipse cx="145" cy="70" rx="34" ry="24" fill="#2d6a4f" opacity="0.9" />
+      <ellipse cx="128" cy="122" rx="25" ry="18" fill="#40916c" opacity="0.95" />
+      <ellipse cx="45" cy="45" rx="32" ry="22" fill="#52b788" opacity="0.9" />
+    </svg>
+  </div>
+
+  <!-- Interactive Floating Forest Butterflies -->
+  <div class="forest-butterfly butterfly-1" id="discoveryButterfly1" title="Golden Butterfly (Click to interact)" role="button" tabindex="0">
+    <svg viewBox="0 0 50 40" width="34" height="28">
+      <g class="butterfly-body">
+        <ellipse cx="25" cy="20" rx="2" ry="8" fill="#1f2937" />
+      </g>
+      <g class="butterfly-wing-left">
+        <path d="M24 18 C14 4 2 12 10 24 C14 28 22 24 24 22 Z" fill="#e9c46a" stroke="#d4a373" stroke-width="1"/>
+        <circle cx="14" cy="16" r="3" fill="#ffffff" opacity="0.8"/>
+      </g>
+      <g class="butterfly-wing-right">
+        <path d="M26 18 C36 4 48 12 40 24 C36 28 28 24 26 22 Z" fill="#e9c46a" stroke="#d4a373" stroke-width="1"/>
+        <circle cx="36" cy="16" r="3" fill="#ffffff" opacity="0.8"/>
+      </g>
+    </svg>
+  </div>
+  <div class="forest-butterfly butterfly-2" id="discoveryButterfly2" title="Emerald Morpho Butterfly (Click to interact)" role="button" tabindex="0">
+    <svg viewBox="0 0 50 40" width="28" height="22">
+      <g class="butterfly-body">
+        <ellipse cx="25" cy="20" rx="2" ry="8" fill="#1f2937" />
+      </g>
+      <g class="butterfly-wing-left">
+        <path d="M24 18 C14 4 2 12 10 24 C14 28 22 24 24 22 Z" fill="#74c69d" stroke="#52b788" stroke-width="1"/>
+        <circle cx="14" cy="16" r="2.5" fill="#ffffff" opacity="0.8"/>
+      </g>
+      <g class="butterfly-wing-right">
+        <path d="M26 18 C36 4 48 12 40 24 C36 28 28 24 26 22 Z" fill="#74c69d" stroke="#52b788" stroke-width="1"/>
+        <circle cx="36" cy="16" r="2.5" fill="#ffffff" opacity="0.8"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#hero" class="brand-logo" aria-label="MindAnchor AI Home">
+        <svg class="logo-icon" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#1b4332" stroke="#52b788" stroke-width="2" />
+          <path d="M20 7 C23 11 25 15 25 19 C25 24 21 28 20 33 C19 28 15 24 15 19 C15 15 17 11 20 7 Z" fill="#74c69d" />
+          <path d="M12 21 C12 26 16 30 20 30 C24 30 28 26 28 21" fill="none" stroke="#d8f3dc" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="20" cy="11" r="3" fill="#ffeaa7" />
+          <path d="M10 21 L14 21 M26 21 L30 21" stroke="#d8f3dc" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+        <span class="logo-text">MindAnchor <span class="logo-tag">AI</span></span>
+      </a>
+
+      <!-- Original 6 Navigation Links -->
+      <nav class="main-nav" id="mainNav">
+        <ul class="nav-links">
+          <li><a href="#hero" class="nav-link active">Home</a></li>
+          <li><a href="#features" class="nav-link">Explore</a></li>
+          <li><a href="#mood-garden" class="nav-link">Mood Garden</a></li>
+          <li><a href="#anchor-moment" class="nav-link">Anchor Moment</a></li>
+          <li><a href="#ai-companion" class="nav-link">AI Companion</a></li>
+          <li><a href="#sanctuary" class="nav-link">My Sanctuary</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Sound Studio Multi-Track Button -->
+        <button id="sound-studio-toggle-btn" class="icon-btn" aria-label="Toggle Forest Sound Studio" title="Forest Sound Studio">
+          <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span class="sound-indicator-dot" id="soundActiveDot"></span>
+          <span class="btn-tooltip">Sound Studio</span>
+        </button>
+
+        <!-- Auth: Sign In button (logged-out) or account menu (logged-in) -->
+        <div class="auth-nav" id="authNav">
+          <button id="authNavBtn" class="auth-nav-btn" aria-haspopup="true" aria-expanded="false" title="Sign In">
+            <svg class="nav-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span class="auth-nav-text" id="authNavText">Sign In</span>
+          </button>
+          <!-- Account dropdown (shown only when logged in) -->
+          <div class="auth-menu hidden" id="authMenu" role="menu">
+            <div class="auth-menu-user">
+              <span class="auth-menu-avatar" id="authMenuAvatar">U</span>
+              <div class="auth-menu-meta">
+                <strong id="authMenuName">User</strong>
+                <span id="authMenuEmail">user@example.com</span>
+              </div>
+            </div>
+            <button type="button" class="auth-menu-item" id="authMenuLogoutBtn" role="menuitem">↩ Log Out</button>
+          </div>
+        </div>
+
+        <a href="#anchor-moment" class="btn btn-primary nav-cta" id="navGetStartedBtn">Get Started</a>
+
+        <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         SECTION 1: HERO SECTION (Restored Original Layout, Colors & Mascot Stage)
+         ========================================================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="canopy-layer canopy-far"></div>
+        <div class="canopy-layer canopy-mid"></div>
+        <div class="canopy-layer canopy-near"></div>
+      </div>
+
+      <div class="container hero-container">
+        <!-- Original Left Column Content -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="sparkle-icon">✨</span>
+            <span>Welcome to MindAnchor AI</span>
+          </div>
+
+          <h1 class="hero-title">Welcome to Your Little World of Calm.</h1>
+          <p class="hero-subtitle">
+            Leave the noise behind. Take a breath. Find your anchor in nature.
+          </p>
+          <p class="hero-tagline-quote">"Find Your Calm. Find Your Anchor."</p>
+
+          <div class="hero-actions">
+            <a href="#features" class="btn btn-primary btn-large" id="heroExploreBtn">
+              <span>Explore the Forest</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#anchor-moment" class="btn btn-secondary btn-large" id="heroFindCalmBtn">
+              <span>Find My Calm</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Hero daily quote bubble -->
+          <div class="hero-leaf-card" id="dailyAffirmation">
+            <div class="leaf-icon">🍃</div>
+            <div class="leaf-card-content">
+              <span class="leaf-label">Forest Whispers Today</span>
+              <p class="leaf-quote" id="heroAffirmationText">"Like the deepest roots beneath the moss, your peace is already grounded within you."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Original Right Column Scenery: Mascot Mound with Lumi & Barnaby -->
+        <div class="hero-scenery">
+          <div class="scenery-glow"></div>
+
+          <!-- Forest Floor Grass Mound with Mushrooms & Flowers -->
+          <div class="forest-mound">
+            <!-- Designated wander zone for Lumi the White Rabbit -->
+            <div class="rabbit-wander-zone" id="rabbitWanderZone">
+              <!-- Animated White Rabbit Mascot (Lumi) -->
+              <div class="character-wrapper rabbit-hero-char" id="heroRabbit" title="Click to greet Lumi">
+                <!-- Dedicated non-overlapping speech bubble positioned clearly above without covering face -->
+                <div class="speech-bubble" id="rabbitGreetingBubble">
+                  <span>Hello friend! 🌿 Ready to take a deep breath today?</span>
+                </div>
+
+                <!-- Exact Original SVG: Lumi the Cute White Rabbit with 3D Skeletal Layers -->
+                <svg class="animal-svg rabbit-svg" viewBox="0 0 200 220" width="180" height="200" role="img" aria-label="Lumi the friendly white rabbit mascot">
+                  <!-- Dynamic 3D Ground Shadow -->
+                  <ellipse class="rabbit-shadow" cx="100" cy="205" rx="55" ry="12" fill="rgba(10, 30, 20, 0.35)" />
+                  
+                  <!-- Fluffy Tail (secondary motion) -->
+                  <g class="rabbit-tail-group">
+                    <circle class="rabbit-tail" cx="45" cy="175" r="16" fill="#f8f9fa" />
+                    <circle cx="43" cy="173" r="12" fill="#ffffff" />
+                  </g>
+
+                  <!-- Left Ear (Behind - independent sway) -->
+                  <g class="rabbit-ear rabbit-ear-left">
+                    <path d="M78 85 C65 30 55 5 72 2 C88 0 95 35 88 85 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+                    <path d="M76 75 C68 35 62 15 73 12 C82 10 86 35 82 75 Z" fill="#ffb4a2" opacity="0.8" />
+                  </g>
+
+                  <!-- Right Ear (Front - twitch & reaction) -->
+                  <g class="rabbit-ear rabbit-ear-right">
+                    <path d="M112 85 C118 30 135 8 122 3 C108 -2 100 35 104 85 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+                    <path d="M112 75 C116 35 127 18 120 13 C111 9 107 35 106 75 Z" fill="#ffb4a2" opacity="0.8" />
+                  </g>
+
+                  <!-- Torso & Feet (Breathing & vertical kinematics) -->
+                  <g class="rabbit-body-group">
+                    <path class="rabbit-torso" d="M60 160 C55 120 80 115 100 115 C120 115 145 120 140 160 C138 185 130 195 100 198 C70 195 62 185 60 160 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+                    <!-- Chest Tuft -->
+                    <path d="M85 130 C95 138 105 138 115 130 C110 145 90 145 85 130 Z" fill="#f1f5f9" />
+
+                    <!-- Back Foot Left -->
+                    <ellipse class="rabbit-foot-left" cx="62" cy="195" rx="18" ry="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+                    <!-- Back Foot Right -->
+                    <ellipse class="rabbit-foot-right" cx="138" cy="195" rx="18" ry="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" />
+                  </g>
+
+                  <!-- Head Group (Tilts, nods & micro-expressions) -->
+                  <g class="rabbit-head-group">
+                    <!-- Head Base -->
+                    <ellipse cx="100" cy="100" rx="42" ry="36" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+                    
+                    <!-- Cheeks -->
+                    <ellipse class="rabbit-cheek rabbit-cheek-left" cx="75" cy="112" rx="7" ry="5" fill="#ffccd5" opacity="0.85" />
+                    <ellipse class="rabbit-cheek rabbit-cheek-right" cx="125" cy="112" rx="7" ry="5" fill="#ffccd5" opacity="0.85" />
+
+                    <!-- Eyes with natural blinking -->
+                    <g class="rabbit-eyes" id="lumiEyes">
+                      <circle cx="82" cy="98" r="5.5" fill="#2d3748" />
+                      <circle cx="80.5" cy="96" r="2" fill="#ffffff" />
+                      <circle cx="118" cy="98" r="5.5" fill="#2d3748" />
+                      <circle cx="116.5" cy="96" r="2" fill="#ffffff" />
+                    </g>
+                    <!-- Closed Peaceful Eyes for deep breathing / comfort -->
+                    <g class="rabbit-eyes-closed hidden" id="lumiEyesClosed">
+                      <path d="M76 98 Q82 102 88 98" stroke="#2d3748" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                      <path d="M112 98 Q118 102 124 98" stroke="#2d3748" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Snout, Nose and Whiskers (procedural twitch) -->
+                    <g class="rabbit-snout" id="lumiSnout">
+                      <path d="M97 106 Q100 109 103 106 Q100 104 97 106 Z" fill="#ff9aa2" />
+                      <path d="M100 108 L100 112 M96 114 Q100 116 100 112 Q100 116 104 114" fill="none" stroke="#718096" stroke-width="1.5" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Whiskers -->
+                    <g class="rabbit-whiskers">
+                      <line x1="68" y1="108" x2="50" y2="105" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" />
+                      <line x1="68" y1="112" x2="52" y2="114" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" />
+                      <line x1="132" y1="108" x2="150" y2="105" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" />
+                      <line x1="132" y1="112" x2="148" y2="114" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" />
+                    </g>
+                  </g>
+
+                  <!-- Front Paws holding clover (paws sway gently with breath) -->
+                  <g class="rabbit-paws-group">
+                    <path d="M85 160 C85 150 92 148 95 156" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" />
+                    <path d="M115 160 C115 150 108 148 105 156" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" />
+                    <!-- 4-Leaf Clover in paws -->
+                    <g class="rabbit-clover" transform="translate(100, 155)">
+                      <circle cx="-4" cy="-4" r="4.5" fill="#52b788" />
+                      <circle cx="4" cy="-4" r="4.5" fill="#52b788" />
+                      <circle cx="-4" cy="4" r="4.5" fill="#52b788" />
+                      <circle cx="4" cy="4" r="4.5" fill="#52b788" />
+                      <path d="M0 2 Q2 12 0 16" stroke="#2d6a4f" stroke-width="1.5" fill="none" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Perched Squirrel (Barnaby) on Mossy Branch with 3D Kinematics -->
+            <div class="squirrel-hero-branch" id="heroSquirrelSpot" title="Click to greet Barnaby">
+              <!-- Dedicated non-overlapping speech bubble above Barnaby's head -->
+              <div class="speech-bubble squirrel-hero-bubble" id="squirrelGreetingBubble">
+                <span>Chirp! 🌰 Every small step counts!</span>
+              </div>
+              <svg class="animal-svg squirrel-hero-svg" viewBox="0 0 160 160" width="130" height="130" role="img" aria-label="Nutmeg Barnaby the friendly brown squirrel">
+                <!-- Dynamic Branch Contact Shadow -->
+                <ellipse class="squirrel-shadow" cx="92" cy="142" rx="32" ry="7" fill="rgba(10, 30, 20, 0.35)" />
+
+                <!-- Multi-segment Tail Group with harmonic fluid wave -->
+                <g class="squirrel-tail-group">
+                  <path class="squirrel-tail" d="M50 120 C10 110 -15 60 15 25 C40 -5 75 10 65 45 C55 75 80 85 85 105 Z" fill="#b0693a" stroke="#8b4513" stroke-width="1.5" />
+                  <path class="squirrel-tail-inner" d="M42 110 C20 100 5 65 25 40 C42 18 62 30 55 55 C48 78 70 85 75 100 Z" fill="#c97e47" />
+                </g>
+
+                <!-- Body Group (gentle 3D breathing expansion) -->
+                <g class="squirrel-body-group">
+                  <ellipse cx="90" cy="110" rx="25" ry="30" fill="#a45929" />
+                  <ellipse cx="95" cy="112" rx="16" ry="22" fill="#fed7aa" />
+                  <!-- Feet perched on branch -->
+                  <ellipse class="squirrel-feet" cx="85" cy="138" rx="10" ry="5" fill="#8b4513" />
+                </g>
+
+                <!-- Head Group (curiosity look-around tilts) -->
+                <g class="squirrel-head-group">
+                  <ellipse cx="102" cy="72" rx="20" ry="18" fill="#a45929" />
+                  <ellipse cx="112" cy="78" rx="8" ry="7" fill="#fed7aa" />
+
+                  <!-- Squirrel Ears with secondary twitch -->
+                  <polygon class="squirrel-ear-left" points="92,58 98,42 102,57" fill="#a45929" />
+                  <polygon points="94,56 98,46 100,56" fill="#ffb4a2" />
+                  <polygon class="squirrel-ear-right" points="108,58 114,44 118,58" fill="#a45929" />
+                  <polygon points="110,56 114,47 116,56" fill="#ffb4a2" />
+
+                  <!-- Eye with procedural blink -->
+                  <g class="squirrel-eyes" id="barnabyHeroEyes">
+                    <circle cx="108" cy="70" r="3.5" fill="#1f2937" />
+                    <circle cx="107" cy="69" r="1.2" fill="#ffffff" />
+                  </g>
+                  <g class="squirrel-eyes-closed hidden" id="barnabyHeroEyesClosed">
+                    <path d="M104 71 Q108 73 112 71" stroke="#1f2937" stroke-width="1.8" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Snout -->
+                  <ellipse class="squirrel-snout" cx="119" cy="74" rx="3" ry="2.5" fill="#4a2810" />
+                </g>
+
+                <!-- Paws & Golden Acorn (flourish/tilt on celebration) -->
+                <g class="squirrel-acorn-group">
+                  <ellipse cx="105" cy="98" rx="5" ry="3.5" fill="#fed7aa" />
+                  <g class="hero-acorn" transform="translate(108, 92)">
+                    <path d="M0 0 C4 -2 12 -2 16 0 C16 4 14 5 0 5 Z" fill="#583101" />
+                    <line x1="8" y1="-1" x2="8" y2="-4" stroke="#583101" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M1 5 C0 14 16 14 15 5 Z" fill="#d4a373" />
+                    <path d="M4 7 C3 11 13 11 12 7" fill="#e9edc9" opacity="0.5" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Enchanted forest floor flora: glowing mushrooms, flowers -->
+            <div class="mound-decorations" aria-hidden="true">
+              <span class="decor-mushroom m-1" id="discoveryMushroom" title="Glowing Chanterelle (Click to examine)">🍄</span>
+              <span class="decor-flower f-1" id="discoveryFlower" title="Forest Orchid (Click to examine)">🌸</span>
+              <span class="decor-mushroom m-2">🍄</span>
+              <span class="decor-flower f-2">🌼</span>
+              <span class="decor-sprout" id="discoveryCrystal" title="River Crystal (Click to examine)">💎</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="forest-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none">
+        <path d="M0,32 C360,60 720,10 1080,45 C1260,60 1360,20 1440,32 L1440,64 L0,64 Z" fill="rgba(13, 33, 22, 0.7)"/>
+      </svg>
+    </div>
+
+    <!-- ==========================================================================
+         ABOUT SANCTUARY SECTION
+         ========================================================================== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Sanctuary Philosophy</span>
+          <h2 class="section-title">Your Gentle Companion for Modern Minds</h2>
+          <p class="section-desc">
+            In a noisy, frantic world, MindAnchor AI is your hidden glade of solace. We blend ancient nature-anchoring mindfulness with gentle psychological self-reflection to help you feel centered, understood, and at peace.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card reveal-on-scroll">
+            <div class="about-icon-box"><span class="about-emoji">🌱</span></div>
+            <h3>Grounding in Nature</h3>
+            <p>Borrowing the natural rhythms of trees, rain, and wildlife to calm an overstimulated nervous system without demanding perfection.</p>
+          </div>
+
+          <div class="about-card reveal-on-scroll">
+            <div class="about-icon-box"><span class="about-emoji">🌿</span></div>
+            <h3>Safe & 100% Private</h3>
+            <p>Everything stays right here in your own browser using local storage. No trackers, no databases, no judgments—only pure sanctuary.</p>
+          </div>
+
+          <div class="about-card reveal-on-scroll">
+            <div class="about-icon-box"><span class="about-emoji">🪷</span></div>
+            <h3>The Power of Pausing</h3>
+            <p>Just sixty seconds of rhythmic breathing can signal safety to your amygdala and restore internal balance in the middle of a hectic day.</p>
+          </div>
+
+          <div class="about-card reveal-on-scroll">
+            <div class="about-icon-box"><span class="about-emoji">🌰</span></div>
+            <h3>Gentle Gamification</h3>
+            <p>Collect acorns with Barnaby the Squirrel as you practice self-care. No penalties, no broken streaks guilt—only celebrated small moments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="forest-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none">
+        <path d="M0,32 C320,10 680,55 1040,20 C1220,5 1360,40 1440,30 L1440,64 L0,64 Z" fill="#07130b"/>
+      </svg>
+    </div>
+
+    <!-- ==========================================================================
+         FOREST FEATURES & EXPLORE CLEARINGS (#features)
+         ========================================================================== -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Explore The Glade</span>
+          <h2 class="section-title">Enchanted Ways to Restore Calm</h2>
+          <p class="section-desc">Select an experience below to step into a magical clearing crafted for your well-being.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Card 1: Barnaby's Acorn Quest -->
+          <article class="feature-card reveal-on-scroll" id="cardAcornQuest">
+            <div class="feature-card-banner">
+              <div class="feature-badge">Daily Habit Harvest</div>
+              <span class="feature-glyph">🌰</span>
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-title">Barnaby's Acorn Quest</h3>
+              <p class="feature-text">Collect golden acorns of gratitude, complete small daily goals, and celebrate small achievements without pressure or mandatory streaks.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnOpenAcornHarvest">
+                <span>Start Acorn Quest (+1 🌰)</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Pippin's Pause & The Anchor Moment -->
+          <article class="feature-card reveal-on-scroll" id="cardPenguinPause">
+            <div class="feature-card-banner">
+              <div class="feature-badge">60s Practice</div>
+              <span class="feature-glyph">🌊</span>
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-title">Pippin's Pause</h3>
+              <p class="feature-text">Synchronize your breath with Pippin the Penguin beside the mystic forest pond. Calm box breathing to reset and reclaim your peace.</p>
+              <a href="#anchor-moment" class="feature-link">
+                <span>Breathe With Pippin</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Card 3: Lumi's Hideaway -->
+          <article class="feature-card reveal-on-scroll" id="cardRabbitHideaway">
+            <div class="feature-card-banner">
+              <div class="feature-badge">Grounding Haven</div>
+              <span class="feature-glyph">🐰</span>
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-title">Lumi's Hideaway</h3>
+              <p class="feature-text">Step into Lumi's quiet haven for 5-4-3-2-1 sensory grounding, gentle self-compassion prompts, and comforting reflections.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnOpenGroundingModal">
+                <span>Enter Hideaway</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Hidden Discoveries -->
+          <article class="feature-card reveal-on-scroll" id="cardHiddenDiscoveries">
+            <div class="feature-card-banner">
+              <div class="feature-badge">Forest Secrets</div>
+              <span class="feature-glyph">✨</span>
+            </div>
+            <div class="feature-card-body">
+              <h3 class="feature-title">Hidden Discoveries</h3>
+              <p class="feature-text">Uncover singing birds, glowing chanterelles, fluttering butterflies, and secret mindfulness stones hidden throughout the forest.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnOpenDiscoveryLog">
+                <span>View Discoveries (<span id="unlockedDiscoveriesCount">1</span>/6)</span>
+                <span class="arrow">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Calm Corner & Focus Forest Row in Features -->
+        <div class="forest-extra-tools-grid">
+          <!-- Calm Corner -->
+          <div class="extra-tool-card reveal-on-scroll">
+            <div class="extra-tool-header">
+              <span class="extra-tool-badge">🪷 Calm Corner</span>
+              <h3>Mindful Pauses & Exercises</h3>
+              <p>Short grounding tools for instant nervous system de-escalation.</p>
+            </div>
+            <div class="calm-tools-row">
+              <button type="button" class="tool-chip-btn" id="btn10SecPause">⏳ 10-Second Micro-Pause</button>
+              <button type="button" class="tool-chip-btn" id="btnBodyScan">🌿 Forest Body Scan</button>
+              <button type="button" class="tool-chip-btn" id="btn478Breathing">🌙 4-7-8 Sleep Breath</button>
+            </div>
+          </div>
+
+          <!-- Focus Forest -->
+          <div class="extra-tool-card reveal-on-scroll">
+            <div class="extra-tool-header">
+              <span class="extra-tool-badge">🌲 Focus Forest</span>
+              <h3>Mindful Study & Work Sanctuary</h3>
+              <p>Gentle productivity with growing trees and custom timers.</p>
+            </div>
+            <div class="focus-mini-widget">
+              <div class="focus-time-box">
+                <span id="focusTreeIcon">🌱</span>
+                <strong id="focusTimeDisplay">25:00</strong>
+                <span id="focusStateLabel" class="focus-mini-state">Ready</span>
+              </div>
+              <div class="focus-mini-controls">
+                <button type="button" class="btn btn-primary btn-sm" id="btnStartFocus">Start</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnPauseFocus" disabled>Pause</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnResetFocus">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="forest-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none">
+        <path d="M0,25 C280,55 640,15 980,48 C1180,62 1340,30 1440,20 L1440,64 L0,64 Z" fill="rgba(13, 33, 22, 0.75)"/>
+      </svg>
+    </div>
+
+    <!-- ==========================================================================
+         MOOD GARDEN, PRIVATE JOURNAL & THOUGHT EXPLORER SECTION (#mood-garden)
+         ========================================================================== -->
+    <section class="section mood-section" id="mood-garden">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Nurture Awareness</span>
+          <h2 class="section-title">The Mood Garden & Reflections</h2>
+          <p class="section-desc">Every emotion is a seed in the soil of life. Acknowledge what you are feeling without judgment, and plant it in your personal grove.</p>
+          
+          <!-- Tab switchers -->
+          <div class="sanctuary-subtabs-row">
+            <button type="button" class="sanctuary-tab-pill active" id="tabMoodGarden" data-target="panelMoodGarden">🌸 Mood Garden</button>
+            <button type="button" class="sanctuary-tab-pill" id="tabMindJournal" data-target="panelMindJournal">📓 Mind Journal</button>
+            <button type="button" class="sanctuary-tab-pill" id="tabThoughtExplorer" data-target="panelThoughtExplorer">💡 Thought Explorer</button>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 1: MOOD GARDEN -->
+        <div class="feelings-panel active" id="panelMoodGarden">
+          <!-- 7-Day Emotional Climate Strip -->
+          <div class="weekly-pattern-card">
+            <div class="pattern-header">
+              <span class="pattern-title">⛅ Your Weekly Emotional Seasons</span>
+              <span class="pattern-note">No judgment, just seasons of presence</span>
+            </div>
+            <div class="weekly-pattern-days" id="weeklyPatternDays"></div>
+          </div>
+
+          <div class="mood-garden-layout">
+            <!-- Planting Form Panel -->
+            <div class="mood-planter-card reveal-on-scroll">
+              <div class="card-inner-header">
+                <div class="card-header-icon">🌱</div>
+                <div>
+                  <h3>Plant Today's Seed</h3>
+                  <p>How does your internal climate feel right now?</p>
+                </div>
+              </div>
+
+              <form id="moodForm" class="mood-form">
+                <!-- Mood Selector -->
+                <div class="form-group">
+                  <label class="form-label">Select Your Current Mood</label>
+                  <div class="mood-options-grid" role="radiogroup" aria-label="Select mood">
+                    <button type="button" class="mood-choice-btn" data-mood="Happy" data-flower="🌻" role="radio" aria-checked="false">
+                      <span class="mood-flower-icon">🌻</span>
+                      <span class="mood-name">Happy</span>
+                      <span class="mood-desc">Sunlit Bloom</span>
+                    </button>
+
+                    <button type="button" class="mood-choice-btn active" data-mood="Calm" data-flower="🪷" role="radio" aria-checked="true">
+                      <span class="mood-flower-icon">🪷</span>
+                      <span class="mood-name">Calm</span>
+                      <span class="mood-desc">Still Water</span>
+                    </button>
+
+                    <button type="button" class="mood-choice-btn" data-mood="Anxious" data-flower="🌾" role="radio" aria-checked="false">
+                      <span class="mood-flower-icon">🌾</span>
+                      <span class="mood-name">Anxious</span>
+                      <span class="mood-desc">Fluttering Reed</span>
+                    </button>
+
+                    <button type="button" class="mood-choice-btn" data-mood="Sad" data-flower="💧" role="radio" aria-checked="false">
+                      <span class="mood-flower-icon">💧</span>
+                      <span class="mood-name">Sad</span>
+                      <span class="mood-desc">Gentle Dew</span>
+                    </button>
+
+                    <button type="button" class="mood-choice-btn" data-mood="Stressed" data-flower="🌲" role="radio" aria-checked="false">
+                      <span class="mood-flower-icon">🌲</span>
+                      <span class="mood-name">Stressed</span>
+                      <span class="mood-desc">Tangled Bramble</span>
+                    </button>
+                  </div>
+                  <input type="hidden" id="selectedMoodInput" value="Calm" />
+                </div>
+
+                <!-- Reflection Tags -->
+                <div class="form-group">
+                  <label class="form-label">What is touching this feeling? (Optional)</label>
+                  <div class="tag-selector" id="tagSelector">
+                    <span class="mood-tag" data-tag="Work">💼 Work</span>
+                    <span class="mood-tag" data-tag="Rest">🛌 Rest</span>
+                    <span class="mood-tag" data-tag="Relationships">💚 Relationships</span>
+                    <span class="mood-tag" data-tag="Body">🌿 Body</span>
+                    <span class="mood-tag" data-tag="Creative">✨ Creative</span>
+                    <span class="mood-tag" data-tag="Nature">🌲 Nature</span>
+                  </div>
+                </div>
+
+                <!-- Journal Entry -->
+                <div class="form-group">
+                  <label for="moodNotes" class="form-label">Forest Journal Reflection</label>
+                  <textarea id="moodNotes" class="form-textarea" rows="3" placeholder="Write a few gentle thoughts... What's on your heart? What does your spirit need?"></textarea>
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="button" class="btn btn-outline" id="btnSkipMoodCheckin">Skip Check-in</button>
+                  <button type="submit" class="btn btn-primary">
+                    <span>Plant Seed in Garden</span>
+                    <span class="seed-icon">🌰</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Dedicated Rabbit Supportive Card -->
+              <div class="mood-companion-support-card" id="moodCompanionSupport">
+                <div class="support-header">
+                  <span class="support-avatar">🐰</span>
+                  <span class="support-title">Lumi's Heart Reflection</span>
+                </div>
+                <p class="support-message" id="moodCompanionMessage">
+                  "Calm is like still water beneath the forest moss. Rest in this quiet space you created."
+                </p>
+              </div>
+            </div>
+
+            <!-- Garden Plot & Past Entries Display -->
+            <div class="mood-grove-card reveal-on-scroll">
+              <div class="grove-header">
+                <div>
+                  <h3>Your Blooming Grove</h3>
+                  <p>Seeds planted bloom here as gentle reminders of your emotional seasons.</p>
+                </div>
+                <div class="grove-filters" id="groveFilters">
+                  <button type="button" class="filter-chip active" data-filter="all">All Seeds</button>
+                  <button type="button" class="filter-chip" data-filter="Happy">🌻</button>
+                  <button type="button" class="filter-chip" data-filter="Calm">🪷</button>
+                  <button type="button" class="filter-chip" data-filter="Anxious">🌾</button>
+                  <button type="button" class="filter-chip" data-filter="Sad">💧</button>
+                  <button type="button" class="filter-chip" data-filter="Stressed">🌲</button>
+                </div>
+              </div>
+
+              <!-- Virtual Soil Flowerbed -->
+              <div class="virtual-soil" id="virtualSoil" aria-label="Visual flowers representing logged moods"></div>
+
+              <!-- List of Journal Entries -->
+              <div class="mood-history-wrapper">
+                <h4 class="history-title">Garden Journal History</h4>
+                <div class="mood-history-list" id="moodHistoryList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 2: PRIVATE MIND JOURNAL -->
+        <div class="feelings-panel hidden" id="panelMindJournal">
+          <div class="journal-layout-grid">
+            <div class="journal-editor-card">
+              <div class="journal-editor-header">
+                <div>
+                  <h3>Private Mind Journal</h3>
+                  <p class="journal-privacy-notice">🔒 100% Private & Local. Never shared without your explicit choice.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnRollNewPrompt">
+                  <span>✨ New Prompt</span>
+                </button>
+              </div>
+
+              <div class="journal-prompt-box">
+                <span class="prompt-icon">💡</span>
+                <span class="prompt-text" id="journalPromptText">What is something kind you can tell yourself right now that you needed to hear today?</span>
+              </div>
+
+              <form id="mindJournalForm" class="journal-form">
+                <input type="hidden" id="editJournalId" value="" />
+                
+                <div class="form-row-two">
+                  <div class="form-group flex-1">
+                    <label for="journalTitle" class="form-label">Entry Title</label>
+                    <input type="text" id="journalTitle" class="chat-input" placeholder="e.g. Quiet rain among the cedars..." required />
+                  </div>
+                  <div class="form-group">
+                    <label for="journalCategory" class="form-label">Category</label>
+                    <select id="journalCategory" class="journal-select">
+                      <option value="Reflection">🌿 Reflection</option>
+                      <option value="Gratitude">🌰 Gratitude</option>
+                      <option value="Free Write">✍️ Free Write</option>
+                      <option value="Gentle Goal">🎯 Gentle Goal</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="textarea-label-row">
+                    <label for="journalBody" class="form-label">Your Private Reflection</label>
+                    <button type="button" class="btn-voice-dictate" id="btnJournalVoice" title="Dictate via microphone">
+                      <span>🎙️ Voice Diary</span>
+                    </button>
+                  </div>
+                  <textarea id="journalBody" class="form-textarea" rows="6" placeholder="Write freely without judgment..." required></textarea>
+                </div>
+
+                <div class="journal-form-footer">
+                  <button type="button" class="btn btn-outline" id="btnCancelEditJournal" style="display:none;">Cancel Edit</button>
+                  <button type="submit" class="btn btn-primary" id="btnSaveJournal">
+                    <span>Save to Private Diary</span>
+                    <span>💾</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="journal-entries-card">
+              <div class="journal-entries-header">
+                <h3>Saved Entries (<span id="journalEntriesCount">0</span>)</h3>
+                <div class="journal-filter-tags">
+                  <button type="button" class="journal-filter-chip active" data-filter="all">All</button>
+                  <button type="button" class="journal-filter-chip" data-filter="Gratitude">Gratitude</button>
+                  <button type="button" class="journal-filter-chip" data-filter="Reflection">Reflection</button>
+                </div>
+              </div>
+              <div class="journal-entries-list" id="journalEntriesList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: THOUGHT EXPLORER -->
+        <div class="feelings-panel hidden" id="panelThoughtExplorer">
+          <div class="thought-explorer-card">
+            <div class="thought-intro">
+              <span class="thought-badge">💡 Non-Judgmental Reflection</span>
+              <h3>Thought Explorer</h3>
+              <p>When an overwhelming thought visits, pause and inspect it. Thoughts are visitors, not permanent facts.</p>
+            </div>
+
+            <div class="thought-steps-grid">
+              <div class="thought-step-card">
+                <div class="step-badge-num">Step 1</div>
+                <h4>What thought is on your mind?</h4>
+                <p class="step-sub">Name the exact phrase your mind is repeating.</p>
+                <textarea id="thoughtInput1" class="form-textarea" rows="2" placeholder="e.g. I am falling behind and cannot catch up..."></textarea>
+              </div>
+
+              <div class="thought-step-card">
+                <div class="step-badge-num">Step 2</div>
+                <h4>What do I know vs. what am I assuming?</h4>
+                <p class="step-sub">Separate concrete facts from fears or catastrophic thinking.</p>
+                <textarea id="thoughtInput2" class="form-textarea" rows="2" placeholder="Facts: I have tasks to do. Assumption: Others are judging me."></textarea>
+              </div>
+
+              <div class="thought-step-card">
+                <div class="step-badge-num">Step 3</div>
+                <h4>What would a kind friend say?</h4>
+                <p class="step-sub">Look at this through the eyes of someone who cares about you.</p>
+                <textarea id="thoughtInput3" class="form-textarea" rows="2" placeholder="e.g. You have navigated difficult days before. One step at a time is enough."></textarea>
+              </div>
+
+              <div class="thought-step-card">
+                <div class="step-badge-num">Step 4</div>
+                <h4>What is one small kindness that would help?</h4>
+                <p class="step-sub">A glass of water, 5 minutes of stillness, or a slow breath.</p>
+                <textarea id="thoughtInput4" class="form-textarea" rows="2" placeholder="e.g. Take a pause, step into the fresh air, and do just one small task."></textarea>
+              </div>
+            </div>
+
+            <div class="thought-actions-bar">
+              <button type="button" class="btn btn-outline" id="btnReleaseThoughtWind">
+                <span>🍃 Release Thought to the Wind</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="btnSaveExploration">
+                <span>Save to Mindful Insights</span>
+                <span>✨</span>
+              </button>
+            </div>
+            
+            <div class="thought-release-feedback hidden" id="thoughtReleaseFeedback">
+              <span>🍃 Your thought was gently released into the forest wind. You are anchored here.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="forest-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none">
+        <path d="M0,35 C380,10 740,55 1100,18 C1260,8 1380,38 1440,28 L1440,64 L0,64 Z" fill="#07130b"/>
+      </svg>
+    </div>
+
+    <!-- ==========================================================================
+         THE ANCHOR MOMENT (60-SECOND GUIDED BREATHING) (#anchor-moment)
+         ========================================================================== -->
+    <section class="section breathing-section" id="anchor-moment">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">60-Second Sanctuary</span>
+          <h2 class="section-title">The Anchor Moment</h2>
+          <p class="section-desc">
+            Pause whatever you are doing. Join Pippin the Penguin beside the enchanted forest pond. Allow your breathing to synchronize with nature's pulse.
+          </p>
+        </div>
+
+        <div class="breathing-stage-container reveal-on-scroll" id="anchor-moment-stage">
+          <!-- Pond Scenery & Pippin the Penguin -->
+          <div class="pond-scenery">
+            <div class="water-pool">
+              <div class="water-shimmer"></div>
+              <div class="water-ripple ripple-1"></div>
+              <div class="water-ripple ripple-2"></div>
+              <div class="water-ripple ripple-3"></div>
+              <!-- Floating Water Lily -->
+              <div class="water-lily">
+                <span class="lily-pad">🍃</span>
+                <span class="lily-blossom">🪷</span>
+                <span class="lily-sparkle">✨</span>
+              </div>
+            </div>
+
+            <!-- Pippin the Penguin Animated Character -->
+            <div class="character-wrapper penguin-char" id="pipThePenguin" title="Click to greet Pippin">
+              <div class="penguin-speech-bubble" id="penguinPrompt">
+                "Take a deep breath with me... you are safe here."
+              </div>
+
+              <!-- Exact Inline SVG: Pippin the Penguin with Knitted Scarf -->
+              <svg class="animal-svg penguin-svg" viewBox="0 0 180 210" width="160" height="190" role="img" aria-label="Pippin the Penguin breathing companion">
+                <!-- Drop shadow -->
+                <ellipse class="penguin-shadow" cx="90" cy="195" rx="50" ry="12" fill="rgba(10, 40, 30, 0.4)" />
+
+                <!-- Feet Group -->
+                <g class="penguin-feet-group">
+                  <!-- Left Foot -->
+                  <g class="penguin-foot-left">
+                    <ellipse cx="65" cy="192" rx="14" ry="7" fill="#f4a261" />
+                    <path d="M55 192 L53 195 M65 195 L65 198 M75 192 L77 195" stroke="#e76f51" stroke-width="1.5" />
+                  </g>
+                  <!-- Right Foot -->
+                  <g class="penguin-foot-right">
+                    <ellipse cx="115" cy="192" rx="14" ry="7" fill="#f4a261" />
+                    <path d="M105 192 L103 195 M115 195 L115 198 M125 192 L127 195" stroke="#e76f51" stroke-width="1.5" />
+                  </g>
+                </g>
+
+                <!-- Left Flipper Wing -->
+                <path class="penguin-flipper-left" d="M48 100 C28 115 25 145 42 155 C46 150 48 130 52 110 Z" fill="#1e293b" />
+                <!-- Right Flipper Wing -->
+                <path class="penguin-flipper-right" d="M132 100 C152 115 155 145 138 155 C134 150 132 130 128 110 Z" fill="#1e293b" />
+
+                <!-- Main Chubby Body (Expands on Inhale) -->
+                <g class="penguin-torso">
+                  <path d="M45 130 C45 80 60 45 90 45 C120 45 135 80 135 130 C135 170 120 188 90 188 C60 188 45 170 45 130 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />
+                  <!-- White Belly -->
+                  <path d="M58 135 C58 90 70 65 90 65 C110 65 122 90 122 135 C122 168 110 184 90 184 C70 184 58 168 58 135 Z" fill="#f8fafc" />
+                </g>
+
+                <!-- Penguin Face & Head -->
+                <g class="penguin-head">
+                  <!-- Eyes -->
+                  <g class="penguin-eyes" id="penguinEyes">
+                    <circle cx="78" cy="80" r="5" fill="#1e293b" />
+                    <circle cx="76.5" cy="78" r="1.8" fill="#ffffff" />
+                    <circle cx="102" cy="80" r="5" fill="#1e293b" />
+                    <circle cx="100.5" cy="78" r="1.8" fill="#ffffff" />
+                  </g>
+                  <!-- Closed Peaceful Eyes for Inhale/Hold -->
+                  <g class="penguin-eyes-closed hidden" id="penguinEyesClosed">
+                    <path d="M73 82 Q78 86 83 82" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                    <path d="M97 82 Q102 86 107 82" stroke="#334155" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Rosy Cheeks -->
+                  <ellipse cx="68" cy="90" rx="6" ry="4" fill="#fda4af" opacity="0.8" />
+                  <ellipse cx="112" cy="90" rx="6" ry="4" fill="#fda4af" opacity="0.8" />
+
+                  <!-- Golden Beak -->
+                  <path d="M85 88 Q90 84 95 88 Q90 98 85 88 Z" fill="#f4a261" stroke="#e76f51" stroke-width="1" />
+                </g>
+
+                <!-- Cozy Knitted Forest Scarf -->
+                <g class="penguin-scarf">
+                  <path d="M54 102 C66 112 114 112 126 102 C128 108 126 116 122 120 C108 128 72 128 58 120 Z" fill="#2d6a4f" stroke="#1b4332" stroke-width="1.5" />
+                  <path d="M72 108 L70 125 M88 111 L88 126 M104 109 L106 124" stroke="#74c69d" stroke-width="2.5" />
+                  <path d="M102 118 C108 125 110 148 106 160 C100 162 94 162 92 155 C96 142 98 125 102 118 Z" fill="#2d6a4f" />
+                  <line x1="92" y1="158" x2="90" y2="164" stroke="#74c69d" stroke-width="2" />
+                  <line x1="97" y1="160" x2="97" y2="166" stroke="#74c69d" stroke-width="2" />
+                  <line x1="102" y1="160" x2="103" y2="166" stroke="#74c69d" stroke-width="2" />
+                </g>
+              </svg>
+            </div>
+            
+            <div class="pond-action-btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnObserveLagoon">👁️ Mindful Lagoon Observation</button>
+            </div>
+          </div>
+
+          <!-- Interactive Breathing Orb & Controller -->
+          <div class="breathing-core-panel">
+            <div class="breathing-orb-wrapper">
+              <div class="breathing-rings" id="breathingRings">
+                <div class="ring ring-outer"></div>
+                <div class="ring ring-middle"></div>
+                <div class="ring ring-inner"></div>
+              </div>
+
+              <!-- Main Pulsing Circle -->
+              <div class="breathing-circle-center" id="breathingCircle">
+                <div class="circle-content">
+                  <span class="breathing-phase-text" id="breathingPhase">Ready</span>
+                  <span class="breathing-phase-countdown" id="phaseCountdown">4s</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Session Stats & Countdown Bar -->
+            <div class="session-progress-info">
+              <div class="progress-labels">
+                <span>Session Time Left: <strong id="sessionTimeRemaining">60s</strong></span>
+                <span class="cycle-counter" id="cycleCounter">Cycle 1 of 4</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="sessionProgressBar" style="width: 100%;"></div>
+              </div>
+            </div>
+
+            <!-- Phase Indicator Badges -->
+            <div class="phase-indicator-row">
+              <div class="phase-chip" id="chipInhale">
+                <span class="phase-dot"></span>
+                <span>Inhale (4s)</span>
+              </div>
+              <div class="phase-chip" id="chipHold1">
+                <span class="phase-dot"></span>
+                <span>Hold (4s)</span>
+              </div>
+              <div class="phase-chip" id="chipExhale">
+                <span class="phase-dot"></span>
+                <span>Exhale (4s)</span>
+              </div>
+              <div class="phase-chip" id="chipHold2">
+                <span class="phase-dot"></span>
+                <span>Rest (4s)</span>
+              </div>
+            </div>
+
+            <!-- Breathing Control Buttons -->
+            <div class="breathing-controls">
+              <button id="startBreathingBtn" class="btn btn-primary btn-large">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span id="startBtnText">Start 60s Anchor</span>
+              </button>
+
+              <button id="pauseBreathingBtn" class="btn btn-secondary" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                <span>Pause</span>
+              </button>
+
+              <button id="resetBreathingBtn" class="btn btn-outline">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                </svg>
+                <span>Reset</span>
+              </button>
+            </div>
+
+            <p class="breathing-guidance-tip" id="breathingTip">
+              💡 <em>Drop your shoulders away from your ears. Unclench your jaw. Let the forest hold your breath.</em>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="forest-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none">
+        <path d="M0,28 C340,56 700,12 1060,46 C1240,62 1360,24 1440,32 L1440,64 L0,64 Z" fill="rgba(13, 33, 22, 0.7)"/>
+      </svg>
+    </div>
+
+    <!-- ==========================================================================
+         FOREST COMPANION AI SECTION (#ai-companion)
+         ========================================================================== -->
+    <section class="section ai-section" id="ai-companion">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Gentle Listener</span>
+          <h2 class="section-title">Forest Companion AI</h2>
+          <p class="section-desc">
+            Confide in your gentle forest companions: <strong>Lumi</strong> (Rabbit), <strong>Barnaby</strong> (Squirrel), and <strong>Pippin</strong> (Penguin). Share what’s on your heart in natural English or Hindi/Hinglish to receive empathetic reflections and calming presence.
+          </p>
+        </div>
+
+        <div class="ai-chat-layout reveal-on-scroll">
+          <!-- Saved chat sessions sidebar (ChatGPT-style session history) -->
+          <aside class="chat-sessions-sidebar" id="chatSessionsSidebar" aria-label="Saved chat sessions">
+            <div class="sessions-sidebar-header">
+              <span class="sessions-sidebar-title">Your Chats</span>
+              <button type="button" id="newChatBtn" class="new-chat-btn" title="Start a new chat">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New
+              </button>
+            </div>
+            <div class="sessions-list" id="sessionsList"></div>
+            <!-- Shown to guests who are not signed in -->
+            <div class="sessions-guest-cta hidden" id="sessionsGuestCta">
+              <span class="sessions-guest-icon">💬</span>
+              <p>Sign in to save your chats and revisit them anytime.</p>
+              <button type="button" id="sessionsSignInBtn" class="btn btn-primary btn-sm btn-block">Sign In / Sign Up</button>
+            </div>
+          </aside>
+
+          <div class="ai-chat-card">
+          <!-- Companion Header with Illustrated Mascot & Persona Selector -->
+          <div class="chat-header">
+            <div class="chat-avatar-wrapper">
+              <svg class="chat-avatar-svg rabbit-chat-avatar" id="chatAvatarSvg" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="#1b4332" stroke="#52b788" stroke-width="2" />
+                <path d="M23 27 C18 10 22 2 27 2 C32 2 31 14 28 27 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                <path d="M24 22 C21 11 23 6 27 6 C29 6 29 14 27 22 Z" fill="#ffb4a2" opacity="0.8"/>
+                <path d="M41 27 C46 10 42 2 37 2 C32 2 33 14 36 27 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+                <path d="M40 22 C43 11 41 6 37 6 C35 6 35 14 37 22 Z" fill="#ffb4a2" opacity="0.8"/>
+                <ellipse cx="32" cy="37" rx="17" ry="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+                <ellipse cx="21" cy="42" rx="3.5" ry="2.5" fill="#ffccd5" opacity="0.85"/>
+                <ellipse cx="43" cy="42" rx="3.5" ry="2.5" fill="#ffccd5" opacity="0.85"/>
+                <circle cx="25" cy="35" r="2.5" fill="#1e293b"/>
+                <circle cx="24.2" cy="34.2" r="0.9" fill="#ffffff"/>
+                <circle cx="39" cy="35" r="2.5" fill="#1e293b"/>
+                <circle cx="38.2" cy="34.2" r="0.9" fill="#ffffff"/>
+                <polygon points="30.5,39.5 33.5,39.5 32,41" fill="#ff9aa2"/>
+                <path d="M32 41 L32 43 M30 44 Q32 45 32 43 Q32 45 34 44" stroke="#718096" stroke-width="1" fill="none" stroke-linecap="round"/>
+              </svg>
+              <div class="online-indicator" id="chatOnlineDot" title="Lumi is here listening"></div>
+            </div>
+
+            <div class="chat-header-info">
+              <div class="chat-title-row">
+                <h3 id="chatCompanionTitle">MindAnchor — Lumi (Rabbit)</h3>
+                <div class="companion-selector-pills" role="radiogroup" aria-label="Select Forest Companion Guide">
+                  <button type="button" class="companion-pill-btn active" data-companion="lumi" role="radio" aria-checked="true" title="Lumi: Soft-spoken, comforting & empathetic">🐰 Lumi</button>
+                  <button type="button" class="companion-pill-btn" data-companion="barnaby" role="radio" aria-checked="false" title="Barnaby: Curious, cheerful & encouraging">🐿️ Barnaby</button>
+                  <button type="button" class="companion-pill-btn" data-companion="pippin" role="radio" aria-checked="false" title="Pippin: Calm, patient & breathing guide">🐧 Pippin</button>
+                </div>
+              </div>
+              <p class="chat-status" id="chatCompanionStatus">✨ Soft-spoken, comforting & empathetic • Powered by Gemini AI</p>
+            </div>
+
+            <button id="clearChatBtn" class="chat-clear-btn" title="Clear conversation history">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              <span>Clear Chat</span>
+            </button>
+          </div>
+
+          <!-- Transparency Notice -->
+          <div class="chat-simulation-notice" role="note">
+            <span class="notice-icon">🌲</span>
+            <span><strong>Gemini-Powered Companions:</strong> Lumi, Barnaby, and Pippin provide thoughtful, empathetic reflections and mindful grounding. They are friendly guides and do not provide medical diagnoses or psychiatric treatment.</span>
+          </div>
+
+          <!-- Chat Conversation Container -->
+          <div class="chat-messages-container" id="chatMessages" role="log" aria-live="polite">
+            <div class="chat-msg msg-ai">
+              <div class="msg-bubble">
+                <p>Hello! 🐰 I'm Lumi, your gentle forest companion. You can talk freely with me, or switch to Barnaby 🐿️ or Pippin 🐧 anytime above. Whether you want to vent, sort through a crowded mind, or just chat easily in English or Hinglish, I'm right here. How are you feeling today?</p>
+                <span class="msg-timestamp">Just now</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typing Indicator -->
+          <div class="typing-indicator-row hidden" id="typingIndicator">
+            <div class="typing-bubble">
+              <span class="typing-text" id="typingText">Lumi is listening gently</span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <!-- Quick Suggestion Prompts reflecting realistic needs -->
+          <div class="chat-prompt-chips">
+            <span class="chips-label">Try asking:</span>
+            <button class="chip-btn" data-prompt="I don't feel good today.">🌧️ I don't feel good today</button>
+            <button class="chip-btn" data-prompt="I have too much work and everything feels overwhelming.">🎒 Too much work right now</button>
+            <button class="chip-btn" data-prompt="Aaj bohot stress hai, kuch samajh nahi aa raha.">🌿 Aaj bohot stress hai</button>
+            <button class="chip-btn" data-prompt="Can we just have a normal, casual chat?">☕ Just casual chat</button>
+            <button class="chip-btn" data-prompt="I finished a small task today and wanted to celebrate it!">🎉 Celebrated a small win</button>
+          </div>
+
+          <!-- Chat Input Form with Voice Interaction -->
+          <form id="chatForm" class="chat-input-form">
+            <button type="button" class="chat-voice-btn" id="voiceInputBtn" aria-label="Toggle voice input" title="Voice Input (Speech-to-Text)">
+              <svg class="mic-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="8" y1="22" x2="16" y2="22"></line>
+              </svg>
+            </button>
+
+            <input 
+              type="text" 
+              id="chatInput" 
+              class="chat-input" 
+              placeholder="Share what's in your heart... (or tap mic to speak)" 
+              autocomplete="off" 
+              required 
+            />
+
+            <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send message to MindAnchor">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Voice Status Bar -->
+          <div class="voice-status-bar hidden" id="voiceStatusBar" aria-live="polite">
+            <span class="recording-pulse"></span>
+            <span id="voiceStatusText">🎙️ Listening to your voice... Speak at your own pace. Tap mic again to review.</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION DIVIDER -->
+    <div class="forest-wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" fill="none" preserveAspectRatio="none">
+        <path d="M0,32 C300,12 660,54 1020,18 C1200,5 1340,38 1440,30 L1440,64 L0,64 Z" fill="#07130b"/>
+      </svg>
+    </div>
+
+    <!-- ==========================================================================
+         MY SANCTUARY DASHBOARD (#sanctuary)
+         ========================================================================== -->
+    <section class="section sanctuary-section" id="sanctuary">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Your Progress Grove</span>
+          <h2 class="section-title">My Sanctuary Dashboard</h2>
+          <p class="section-desc">Celebrate your small steps toward peace. Barnaby the Squirrel collects an acorn for every completed breathing anchor and mood seed you honor.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Metric 1: Mood Check-ins -->
+          <div class="stat-card reveal-on-scroll">
+            <div class="stat-icon-wrapper icon-mood">🌸</div>
+            <div class="stat-info">
+              <span class="stat-number" id="dashTotalMoods">0</span>
+              <span class="stat-label">Mood Seeds Planted</span>
+            </div>
+            <div class="stat-subtext">Emotional reflections</div>
+          </div>
+
+          <!-- Metric 2: Latest Mood -->
+          <div class="stat-card reveal-on-scroll" id="dashLatestMoodCard">
+            <div class="stat-icon-wrapper icon-latest" id="dashLatestMoodIcon">🪷</div>
+            <div class="stat-info">
+              <span class="stat-number stat-mood-name" id="dashLatestMoodName">Calm</span>
+              <span class="stat-label">Latest Mood</span>
+            </div>
+            <div class="stat-subtext" id="dashLatestMoodTime">Recorded today</div>
+          </div>
+
+          <!-- Metric 3: Completed Breathing Sessions -->
+          <div class="stat-card reveal-on-scroll">
+            <div class="stat-icon-wrapper icon-breath">🪷</div>
+            <div class="stat-info">
+              <span class="stat-number" id="dashBreathingSessions">0</span>
+              <span class="stat-label">Anchors Completed</span>
+            </div>
+            <div class="stat-subtext"><span id="dashBreathingMinutes">0</span> minutes of mindful stillness</div>
+          </div>
+
+          <!-- Metric 4: Acorns Stashed with Barnaby -->
+          <div class="stat-card highlight-card reveal-on-scroll">
+            <div class="stat-icon-wrapper icon-acorn">🌰</div>
+            <div class="stat-info">
+              <span class="stat-number" id="dashAcorns">0</span>
+              <span class="stat-label">Acorns Stashed</span>
+            </div>
+            <div class="stat-subtext">Collected after breathing anchors</div>
+          </div>
+
+          <!-- Metric 5: Focus Minutes -->
+          <div class="stat-card reveal-on-scroll">
+            <div class="stat-icon-wrapper icon-streak">🌲</div>
+            <div class="stat-info">
+              <span class="stat-number" id="dashFocusMinutes">0</span>
+              <span class="stat-label">Focus Minutes</span>
+            </div>
+            <div class="stat-subtext">Mindful forest study time</div>
+          </div>
+        </div>
+
+        <!-- Wellness Insights Panel -->
+        <div class="wellness-insights-card reveal-on-scroll">
+          <div class="insights-header">
+            <div>
+              <span class="insights-badge">📊 Self-Care Reflections</span>
+              <h3>Wellness Insights</h3>
+              <p>Gentle trends to help you understand your natural rhythms. No medical claims or diagnoses.</p>
+            </div>
+          </div>
+
+          <div class="insights-grid">
+            <div class="insight-metric-box">
+              <span class="metric-icon">📅</span>
+              <div class="metric-content">
+                <strong>7-Day Emotional Balance</strong>
+                <span id="insightWeeklySummary">A balanced climate of calm and gentle presence.</span>
+              </div>
+            </div>
+            <div class="insight-metric-box">
+              <span class="metric-icon">📓</span>
+              <div class="metric-content">
+                <strong>Journal Habit</strong>
+                <span id="insightJournalSummary">0 private reflections saved this week.</span>
+              </div>
+            </div>
+            <div class="insight-metric-box">
+              <span class="metric-icon">⭐</span>
+              <div class="metric-content">
+                <strong>Favorite Clearing</strong>
+                <span id="insightFavClearing">The Anchor Moment with Pippin</span>
+              </div>
+            </div>
+            <div class="insight-metric-box">
+              <span class="metric-icon">🏆</span>
+              <div class="metric-content">
+                <strong>Personal Milestones</strong>
+                <span id="insightMilestoneText">First gentle steps into the enchanted forest!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Squirrel Hollow Progress Companion Display -->
+        <div class="squirrel-hollow-stage reveal-on-scroll">
+          <div class="hollow-card">
+            <div class="hollow-left">
+              <div class="squirrel-display-wrapper" id="barnabyDisplayWrapper">
+                <div class="speech-bubble squirrel-speech-bubble" id="barnabySpeechBubble">
+                  <span id="barnabySpeechBubbleText">Welcome to my hollow! 🌰 Collect acorns with me!</span>
+                </div>
+                <svg class="animal-svg squirrel-large-svg" viewBox="0 0 200 200" width="160" height="160" role="img" aria-label="Barnaby the Squirrel celebrating your acorns">
+                  <!-- Ground shadow -->
+                  <ellipse class="squirrel-shadow" cx="120" cy="180" rx="42" ry="10" fill="rgba(10, 30, 20, 0.35)" />
+                  <!-- Tail group -->
+                  <g class="squirrel-tail-group">
+                    <path class="squirrel-tail-swish" d="M65 145 C20 135 -10 80 20 40 C50 0 95 15 85 55 C70 95 105 105 110 130 Z" fill="#b0693a" stroke="#8b4513" stroke-width="2" />
+                    <path d="M55 135 C30 125 10 85 32 55 C52 30 78 42 70 70 C60 100 88 110 95 125 Z" fill="#c97e47" />
+                  </g>
+                  <!-- Body group -->
+                  <g class="squirrel-body-group">
+                    <ellipse cx="115" cy="135" rx="32" ry="40" fill="#a45929" />
+                    <ellipse cx="122" cy="138" rx="20" ry="28" fill="#fed7aa" />
+                    <ellipse cx="108" cy="172" rx="14" ry="7" fill="#8b4513" />
+                    <ellipse cx="138" cy="172" rx="14" ry="7" fill="#8b4513" />
+                  </g>
+                  <!-- Head group -->
+                  <g class="squirrel-head-group">
+                    <ellipse cx="130" cy="85" rx="26" ry="24" fill="#a45929" />
+                    <ellipse cx="142" cy="92" rx="10" ry="9" fill="#fed7aa" />
+                    <polygon class="squirrel-ear-left" points="118,68 126,45 132,66" fill="#a45929" />
+                    <polygon points="121,65 126,50 129,65" fill="#ffb4a2" />
+                    <polygon class="squirrel-ear-right" points="138,68 146,47 152,68" fill="#a45929" />
+                    <polygon points="141,65 146,52 149,65" fill="#ffb4a2" />
+                    <circle cx="138" cy="82" r="4.5" fill="#1f2937" />
+                    <circle cx="136.5" cy="80.5" r="1.5" fill="#ffffff" />
+                    <ellipse cx="152" cy="88" rx="3.5" ry="3" fill="#4a2810" />
+                  </g>
+                  <!-- Acorn group -->
+                  <g class="squirrel-acorn-group">
+                    <ellipse cx="134" cy="120" rx="7" ry="5" fill="#fed7aa" />
+                    <ellipse cx="148" cy="120" rx="7" ry="5" fill="#fed7aa" />
+                    <g transform="translate(136, 110)">
+                      <path d="M0 0 C3 -2 13 -2 16 0 C16 4 14 5 0 5 Z" fill="#583101" />
+                      <line x1="8" y1="-1" x2="8" y2="-4" stroke="#583101" stroke-width="1.5" />
+                      <path d="M1 5 C0 15 16 15 15 5 Z" fill="#d4a373" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="hollow-right">
+              <div class="hollow-badge">
+                <span>Barnaby's Oak Hollow</span>
+              </div>
+              <h3 class="hollow-title">Acorns of Well-Being</h3>
+              <p class="hollow-text" id="barnabyMessage">
+                "Look at our quiet harvest! Every breath and journal reflection helps our forest stay vibrant."
+              </p>
+              
+              <!-- Visual Acorn Cache Container -->
+              <div class="acorn-cache-visual" id="acornCacheDisplay" aria-label="Visual collection of earned acorns"></div>
+
+              <!-- Emotional Weather Summary -->
+              <div class="mood-climate-summary">
+                <span class="climate-label">Recent Sanctuary Climate:</span>
+                <span class="climate-badge" id="climateBadge">⛅ Peaceful & Grounded</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Mood History Preview in Sanctuary -->
+        <div class="dash-recent-history-card reveal-on-scroll">
+          <div class="dash-recent-header">
+            <div>
+              <h3 class="dash-recent-title">Recent Emotional Log</h3>
+              <p class="dash-recent-sub">Your latest check-ins stored securely in your browser.</p>
+            </div>
+            <a href="#mood-garden" class="dash-view-garden-link">Plant New Mood in Garden →</a>
+          </div>
+          <div class="dash-recent-history-list" id="dashRecentHistoryList"></div>
+        </div>
+
+        <!-- Reset or Export Data Actions -->
+        <div class="sanctuary-actions-footer">
+          <button id="resetDataBtn" class="btn btn-text danger-text">
+            <span>🗑️ Reset Sanctuary Data</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MULTI-TRACK SOUND STUDIO DRAWER / MIXER -->
+  <div class="sound-studio-drawer hidden" id="soundStudioDrawer" role="dialog" aria-modal="true" aria-labelledby="soundDrawerTitle">
+    <div class="sound-drawer-backdrop" id="closeSoundDrawerBackdrop"></div>
+    <div class="sound-drawer-content">
+      <div class="sound-drawer-header">
+        <div class="sound-header-left">
+          <span class="sound-header-icon">🎧</span>
+          <div>
+            <h3 id="soundDrawerTitle">Multi-Track Sound Studio</h3>
+            <p>Combine playable ambient sounds and adjust individual track volume</p>
+          </div>
+        </div>
+        <button class="sound-drawer-close-btn" id="closeSoundStudioBtn" aria-label="Close Sound Studio">✕</button>
+      </div>
+
+      <!-- Master Audio Toggle & Volume -->
+      <div class="sound-master-controls">
+        <button type="button" class="btn btn-primary sound-play-toggle-btn" id="masterSoundToggleBtn">
+          <span id="soundPlayToggleIcon">▶</span>
+          <span id="soundPlayToggleText">Play Ambient Sounds</span>
+        </button>
+
+        <div class="sound-volume-slider-group">
+          <span class="volume-icon">🔉 Master</span>
+          <input type="range" id="soundMasterVolume" min="0" max="1" step="0.05" value="0.6" aria-label="Master Volume" />
+          <span class="volume-icon">🔊</span>
+        </div>
+      </div>
+
+      <!-- 8 Individual Multi-Track Ambient Sliders & Toggles -->
+      <div class="sound-mixer-tracks-grid">
+        <div class="mixer-track-card" data-track="rain">
+          <div class="track-header-row">
+            <span class="track-emoji">🌧️</span>
+            <div class="track-info"><strong>Gentle Rainfall</strong><small>Drops on forest moss</small></div>
+            <button type="button" class="track-toggle-btn active" data-track="rain">ON</button>
+          </div>
+          <div class="track-slider-row">
+            <input type="range" class="track-volume-slider" data-track="rain" min="0" max="1" step="0.05" value="0.5" aria-label="Rain volume" />
+          </div>
+        </div>
+
+        <div class="mixer-track-card" data-track="birds">
+          <div class="track-header-row">
+            <span class="track-emoji">🦜</span>
+            <div class="track-info"><strong>Birds Singing</strong><small>Morning woodland songbirds</small></div>
+            <button type="button" class="track-toggle-btn active" data-track="birds">ON</button>
+          </div>
+          <div class="track-slider-row">
+            <input type="range" class="track-volume-slider" data-track="birds" min="0" max="1" step="0.05" value="0.4" aria-label="Birds volume" />
+          </div>
+        </div>
+
+        <div class="mixer-track-card" data-track="river">
+          <div class="track-header-row">
+            <span class="track-emoji">🌊</span>
+            <div class="track-info"><strong>Flowing River</strong><small>Crystal clear forest stream</small></div>
+            <button type="button" class="track-toggle-btn" data-track="river">OFF</button>
+          </div>
+          <div class="track-slider-row">
+            <input type="range" class="track-volume-slider" data-track="river" min="0" max="1" step="0.05" value="0.45" aria-label="River volume" />
+          </div>
+        </div>
+
+        <div class="mixer-track-card" data-track="waterfall">
+          <div class="track-header-row">
+            <span class="track-emoji">💧</span>
+            <div class="track-info"><strong>Waterfall Mist</strong><small>Deep soothing cascade</small></div>
+            <button type="button" class="track-toggle-btn" data-track="waterfall">OFF</button>
+          </div>
+          <div class="track-slider-row">
+            <input type="range" class="track-volume-slider" data-track="waterfall" min="0" max="1" step="0.05" value="0.5" aria-label="Waterfall volume" />
+          </div>
+        </div>
+
+        <div class="mixer-track-card" data-track="wind">
+          <div class="track-header-row">
+            <span class="track-emoji">🍃</span>
+            <div class="track-info"><strong>Gentle Wind</strong><small>Rustling leaves & canopy</small></div>
+            <button type="button" class="track-toggle-btn active" data-track="wind">ON</button>
+          </div>
+          <div class="track-slider-row">
+            <input type="range" class="track-volume-slider" data-track="wind" min="0" max="1" step="0.05" value="0.35" aria-label="Wind volume" />
+          </div>
+        </div>
+
+        <div class="mixer-track-card" data-track="night">
+          <div class="track-header-row">
+            <span class="track-emoji">🌙</span>
+            <div class="track-info"><strong>Nighttime Jungle</strong><small>Crickets & nocturnal air</small></div>
+            <button type="button" class="track-toggle-btn" data-track="night">OFF</button>
+          </div>
+          <div class="track-slider-row">
+            <input type="range" class="track-volume-slider" data-track="night" min="0" max="1" step="0.05" value="0.3" aria-label="Night volume" />
+          </div>
+        </div>
+
+        <div class="mixer-track-card" data-track="drone">
+          <div class="track-header-row">
+            <span class="track-emoji">🧘</span>
+            <div class="track-info"><strong>Sleep & Deep Chimes</strong><small>Harmonic meditative tones</small></div>
+            <button type="button" class="track-toggle-btn" data-track="drone">OFF</button>
+          </div>
+          <div class="track-slider-row">
+            <input type="range" class="track-volume-slider" data-track="drone" min="0" max="1" step="0.05" value="0.3" aria-label="Chimes volume" />
+          </div>
+        </div>
+
+        <div class="mixer-track-card" data-track="ambience">
+          <div class="track-header-row">
+            <span class="track-emoji">🌲</span>
+            <div class="track-info"><strong>Forest Ambience</strong><small>Gentle outdoor meadow air</small></div>
+            <button type="button" class="track-toggle-btn active" data-track="ambience">ON</button>
+          </div>
+          <div class="track-slider-row">
+            <input type="range" class="track-volume-slider" data-track="ambience" min="0" max="1" step="0.05" value="0.4" aria-label="Ambience volume" />
+          </div>
+        </div>
+      </div>
+
+      <div class="sound-drawer-footer">
+        <span>💡 Real procedural Web Audio synthesis. Blend sounds to suit your exact calm state.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARNABY'S ACORN QUEST MODAL -->
+  <div class="modal-backdrop hidden" id="acornHarvestModal" role="dialog" aria-modal="true" aria-labelledby="acornHarvestTitle">
+    <div class="modal-card">
+      <div class="modal-celebration-icon">🐿️</div>
+      <h3 id="acornHarvestTitle">Barnaby's Acorn Quest</h3>
+      <p class="modal-text">
+        Pick a gentle tiny habit, or stash a golden acorn of gratitude! No pressure, no punishment for missed days.
+      </p>
+
+      <div class="acorn-habit-pills">
+        <button type="button" class="habit-pill-btn" data-habit="Drank a glass of water">💧 Drank water</button>
+        <button type="button" class="habit-pill-btn" data-habit="Stretched my shoulders">🙆 Stretched body</button>
+        <button type="button" class="habit-pill-btn" data-habit="Took 3 slow breaths">🪷 Took 3 breaths</button>
+        <button type="button" class="habit-pill-btn" data-habit="Smiled at myself">✨ Gentle thought</button>
+      </div>
+
+      <form id="acornHarvestForm" class="acorn-harvest-form">
+        <input type="text" id="acornGratitudeInput" class="chat-input" placeholder="Or write what brought you comfort today..." />
+        <div class="modal-buttons-row">
+          <button type="button" id="closeAcornHarvestBtn" class="btn btn-secondary">Close</button>
+          <button type="submit" class="btn btn-primary">Harvest Acorn (+1 🌰)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5-SENSE GROUNDING MODAL (Lumi's Hideaway) -->
+  <div class="modal-backdrop hidden" id="groundingModal" role="dialog" aria-modal="true" aria-labelledby="groundingModalTitle">
+    <div class="modal-card grounding-card">
+      <div class="modal-celebration-icon">🐰</div>
+      <h3 id="groundingModalTitle">Lumi's 5-Sense Grounding</h3>
+      <p class="modal-text">
+        When your mind feels crowded or anxious, let Lumi's gentle physical steps gently anchor you right back into the present moment.
+      </p>
+      <div class="grounding-steps-list">
+        <div class="grounding-step"><span class="step-num">5</span><div class="step-text"><strong>Things you can see:</strong> Notice 5 colors, shapes, or trees around you.</div></div>
+        <div class="grounding-step"><span class="step-num">4</span><div class="step-text"><strong>Things you can touch:</strong> Feel your feet on the floor, chair, or fabric.</div></div>
+        <div class="grounding-step"><span class="step-num">3</span><div class="step-text"><strong>Things you can hear:</strong> Notice 3 sounds—birds, a breeze, or your breath.</div></div>
+        <div class="grounding-step"><span class="step-num">2</span><div class="step-text"><strong>Things you can smell:</strong> Notice the scent of cedar, clean air, or rain.</div></div>
+        <div class="grounding-step"><span class="step-num">1</span><div class="step-text"><strong>Thing you are grateful for:</strong> Name 1 small goodness you carry in your heart.</div></div>
+      </div>
+      <button id="closeGroundingBtn" class="btn btn-primary btn-block">I Am Centered & Grounded</button>
+    </div>
+  </div>
+
+  <!-- HIDDEN DISCOVERIES LOG MODAL -->
+  <div class="modal-backdrop hidden" id="discoveryLogModal" role="dialog" aria-modal="true" aria-labelledby="discoveryLogTitle">
+    <div class="modal-card discovery-modal-card">
+      <div class="modal-celebration-icon">🧭</div>
+      <h3 id="discoveryLogTitle">Forest Hidden Discoveries</h3>
+      <p class="modal-text">
+        You have unlocked <strong id="modalDiscoveryCount">1</strong> of 6 secret environmental wonders!
+      </p>
+      <div class="discoveries-grid" id="discoveriesGridDisplay"></div>
+      <button type="button" id="closeDiscoveryLogBtn" class="btn btn-primary btn-block">Continue Exploring</button>
+    </div>
+  </div>
+
+  <!-- DISCOVERY POPUP TOAST -->
+  <div class="modal-backdrop hidden" id="itemDiscoveryPopup" role="dialog" aria-modal="true" aria-labelledby="itemDiscoveryTitle">
+    <div class="modal-card">
+      <div class="modal-celebration-icon" id="itemDiscoveryIcon">✨</div>
+      <h3 id="itemDiscoveryTitle">New Wonder Discovered!</h3>
+      <p class="modal-text" id="itemDiscoveryDesc">You paused and noticed something beautiful in the forest.</p>
+      <div class="modal-reward">
+        <span>Added to your Discovery Log & +1 Acorn!</span>
+        <span class="reward-acorns">🌰</span>
+      </div>
+      <button type="button" id="closeItemDiscoveryBtn" class="btn btn-primary btn-block">Collect & Return</button>
+    </div>
+  </div>
+
+  <!-- CELEBRATION MODAL (Anchor Moment Completion) -->
+  <div class="modal-backdrop hidden" id="celebrationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-celebration-icon">🎉</div>
+      <h3 id="modalTitle">Anchor Complete!</h3>
+      <p class="modal-text">
+        Pippin the Penguin bows with gratitude. You gifted your nervous system sixty sacred seconds of stillness.
+      </p>
+      <div class="modal-reward">
+        <span>+1 Acorn collected by Barnaby the Squirrel!</span>
+        <span class="reward-acorns">🌰</span>
+      </div>
+      <button id="closeModalBtn" class="btn btn-primary btn-block">Continue My Journey</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-col footer-brand">
+        <div class="brand-logo footer-logo">
+          <svg class="logo-icon" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#1b4332" stroke="#52b788" stroke-width="2" />
+            <path d="M20 7 C23 11 25 15 25 19 C25 24 21 28 20 33 C19 28 15 24 15 19 C15 15 17 11 20 7 Z" fill="#74c69d" />
+            <path d="M12 21 C12 26 16 30 20 30 C24 30 28 26 28 21" fill="none" stroke="#d8f3dc" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="20" cy="11" r="3" fill="#ffeaa7" />
+          </svg>
+          <span class="logo-text">MindAnchor <span class="logo-tag">AI</span></span>
+        </div>
+        <p class="footer-tagline">"Find Your Calm. Find Your Anchor."</p>
+        <p class="footer-sub">An enchanted nature retreat for emotional balance, mindful breathing, and tranquil reflection.</p>
+      </div>
+
+      <div class="footer-col footer-links-col">
+        <h4>Explore Glade</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About Sanctuary</a></li>
+          <li><a href="#features">Forest Features</a></li>
+          <li><a href="#mood-garden">Mood Garden</a></li>
+          <li><a href="#anchor-moment">The Anchor Moment</a></li>
+          <li><a href="#ai-companion">Forest Companion AI</a></li>
+          <li><a href="#sanctuary">My Sanctuary Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-crisis-col">
+        <h4>Mental Wellness & Support</h4>
+        <p class="disclaimer-text">
+          MindAnchor AI is a self-care relaxation sanctuary and creative mindfulness tool. It is not a substitute for clinical diagnosis, psychotherapy, or professional emergency care.
+        </p>
+        <div class="crisis-box">
+          <span class="crisis-label">Need immediate support?</span>
+          <p>National Crisis & Suicide Lifeline: <strong>Call or Text 988</strong> (US)</p>
+          <p>Crisis Text Line: Text <strong>HOME</strong> to <strong>741741</strong></p>
+          <p>International resources: <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">findahelpline.com</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© MindAnchor AI. Crafted with love, enchanted forest moss, and mindful code.</p>
+        <p class="offline-badge">🌱 100% Client-Side & Private • Local Storage Protected</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       AUTH MODAL (Sign In / Sign Up)
+       ========================================================================== -->
+  <div class="auth-modal-overlay hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-card">
+      <button type="button" class="auth-modal-close" id="authModalCloseBtn" aria-label="Close">✕</button>
+      <div class="auth-modal-header">
+        <span class="auth-modal-badge">🌲 MindAnchor AI</span>
+        <h3 id="authModalTitle">Welcome back</h3>
+        <p id="authModalSubtitle">Sign in to keep your conversations safe and revisit them anytime.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-auth-tab="signin" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false">Sign Up</button>
+      </div>
+
+      <form id="authForm" class="auth-form" autocomplete="on">
+        <div class="auth-field" id="authNameField" hidden>
+          <label for="authNameInput">Name</label>
+          <input type="text" id="authNameInput" class="auth-field-input" placeholder="Your name" autocomplete="name" />
+        </div>
+        <div class="auth-field">
+          <label for="authEmailInput">Email</label>
+          <input type="email" id="authEmailInput" class="auth-field-input" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="auth-field">
+          <label for="authPasswordInput">Password</label>
+          <input type="password" id="authPasswordInput" class="auth-field-input" placeholder="At least 6 characters" autocomplete="current-password" required minlength="6" />
+        </div>
+        <p class="auth-error hidden" id="authErrorMsg"></p>
+        <button type="submit" class="btn btn-primary btn-block auth-submit-btn" id="authSubmitBtn">Sign In</button>
+      </form>
+
+      <p class="auth-modal-footnote">
+        Your chats stay private. Signed-in conversations are saved to your account.
+      </p>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script type="module" src="./script.js"></script>
+</body>
+</html>

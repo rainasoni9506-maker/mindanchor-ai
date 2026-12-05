@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix MindAnchor AI",
+  "description": "An enchanted forest mental wellness sanctuary featuring guided breathing, mood tracking, and a gentle companion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
